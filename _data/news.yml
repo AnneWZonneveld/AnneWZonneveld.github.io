@@ -1,0 +1,45 @@
+# ============================================================
+#  NEWS: sorted by date automatically (newest first), so you can
+#  add new items anywhere in this file.
+#  date: "YYYY-MM" in quotes, e.g. "2026-11" (shown as "Nov 2026").
+#        A full date "2026-11-15" also works; it is still shown as "Nov 2026".
+#  text: may use Markdown: **bold**, *italic*, [link text](https://...)
+#        Style: **bold** for conferences, events and awards; *italic* for journals.
+#  The home page shows the 8 most recent items; the news page shows all.
+#  For papers, use the same title, venue and link as in
+#  publications.yml, so the two sections match.
+# ============================================================
+
+
+- date: "2026-11"
+  text: '"[A large dataset of human EEG responses to short naturalistic videos for studying dynamic audio-visual event processing](https://doi.org/10.1038/s41597-026-08751-6)" published in *Scientific Data*.'
+
+- date: "2026-09"
+  text: 'Presented "[Beyond snapshot vision](https://openreview.net/forum?id=njGrPMAocE)" at **NEAT 2026** in Osnabrück, Germany. Christina gave a selected talk on our "[Dynamic Mixture of Experts](https://openreview.net/forum?id=bSsNSfyj8m)" paper.'
+
+- date: "2026-08"
+  text: 'Iris presented our work "[Beyond snapshot vision: decoding dynamic videos from temporally evolving neural activity](https://openreview.net/forum?id=njGrPMAocE)" at the **Conference on Cognitive Computational Neuroscience (CCN)** in NYC, USA.'
+
+- date: "2026-05"
+  text: 'Presented work on temporal straightening in video DNNs at **Vision Sciences Society (VSS) 2026** in St. Pete Beach, Florida, USA.'
+
+- date: "2026-05"
+  text: 'Together with Iris, taught primary school students about the brain and brain–computer interfaces as part of the **Meet the Professor** programme ([read more](https://ivi.uva.nl/news/2026/ivi-professors-bring-brain-science-and-algorithms-to-amsterdam-primary-schools)).'
+
+- date: "2026-04"
+  text: '"[The Human Brain as a Dynamic Mixture of Expert Models in Video Understanding](https://openreview.net/forum?id=bSsNSfyj8m)" presented at the **International Conference on Learning Representations (ICLR)** in Rio de Janeiro, Brazil.'
+
+- date: "2025-12"
+  text: 'Selected talk at the **Dutch Society for Brain and Cognition (NVP)** in Egmond aan Zee on "The Human Brain as a Dynamic Mixture of Expert Models in Video Understanding".'
+
+- date: "2025-09-30"
+  text: 'Represented the **Data Science Centre** at the official opening of the new **University Library** of the University of Amsterdam ([read more](https://uba.uva.nl/en/news/2025/grand-opening-of-new-university-library-celebrated-in-style)).'
+
+- date: "2025-10"
+  text: Co-organized the **Data Science Centre Away Day 2025** at the University of Amsterdam with the [HAVA Lab](https://gowreesh-mago.github.io/hava_website/), on human alignment in video AI.
+
+- date: "2025-08"
+  text: '"[Straightening of Natural Visual Sequences in Video DNNs: the Role of Locality and Temporal Coherence](https://2025.ccneuro.org/abstract_pdf/Zonneveld_2025_Straightening_Natural_Visual_Sequences_Video_DNNs.pdf)" presented at the **Conference on Cognitive Computational Neuroscience (CCN)** in Amsterdam.'
+
+- date: "2024-07"
+  text: Started my PhD in the [Human-Aligned Video AI Lab](https://gowreesh-mago.github.io/hava_website/) at the University of Amsterdam.

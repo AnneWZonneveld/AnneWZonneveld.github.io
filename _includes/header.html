@@ -1,0 +1,54 @@
+{% assign me = site.pages | where: "url", "/" | first %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | capitalize }} · {% endif %}{{ me.first_name }} {{ me.last_name }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <!-- tab icon: ICO/PNG for every browser (Safari needs these), SVG for sharp display where supported -->
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="icon" href="{{ '/assets/img/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+  <!-- preview card when the link is shared (Slack, LinkedIn, Bluesky, ...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% if page.title %}{{ page.title | capitalize }} · {% endif %}{{ me.first_name }} {{ me.last_name }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {% if me.photo and me.photo != "" %}<meta property="og:image" content="{{ me.photo | absolute_url }}">{% endif %}
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Roboto+Slab:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script>
+    // Apply the saved theme before paint, so the page does not flash.
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ me.first_name }} {{ me.last_name }}: home"><img class="brand-icon" src="{{ '/assets/img/favicon.svg' | relative_url }}" alt="" width="28" height="28"><span class="brand-name"><strong>{{ me.first_name }}</strong> {{ me.last_name }}</span></a>
+      <nav>
+        <a href="{{ '/#about' | relative_url }}">about</a>
+        {% if site.data.projects.size > 0 %}<a href="{{ '/#projects' | relative_url }}">projects</a>{% endif %}
+        {% if site.data.news.size > 0 %}<a href="{{ '/#news' | relative_url }}">news</a>{% endif %}
+        {% if site.data.publications.size > 0 %}<a href="{{ '/#publications' | relative_url }}">publications</a>{% endif %}
+        {% if site.data.background.size > 0 %}<a href="{{ '/background/' | relative_url }}"{% if page.url == "/background/" %} class="active"{% endif %}>background</a>{% endif %}
+        {% if me.cv and me.cv != "" %}<a href="{{ me.cv | relative_url }}">cv</a>{% endif %}
+        <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </nav>
+    </div>
+  </header>

@@ -1,0 +1,151 @@
+{% include header.html %}
+  <!-- Page template for the home page. Your content lives in index.md and _data/*.yml -->
+
+  <main class="container">
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="about">
+      <h1 class="page-title"><strong>{{ page.first_name }}</strong> {{ page.last_name }}</h1>
+      {% if page.subtitle %}<p class="subtitle">{% assign parts = page.subtitle | split: " · " %}{% for part in parts %}<span>{{ part }}{% unless forloop.last %} ·{% endunless %}</span>{% unless forloop.last %}{{ " " }}{% endunless %}{% endfor %}</p>{% endif %}
+
+      <div class="about-grid">
+        <div class="about-text">
+          {{ content }}
+
+          {% if page.interests and page.interests != "" %}
+          <p class="interests"><strong>Research interests:</strong> {{ page.interests }}</p>
+          {% endif %}
+
+          <div class="socials">
+            {% if page.email and page.email != "" %}<a href="mailto:{{ page.email }}" title="Email"><i class="fa-solid fa-envelope"></i></a>{% endif %}
+            {% if page.scholar and page.scholar != "" %}<a href="{{ page.scholar }}" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>{% endif %}
+            {% if page.github and page.github != "" %}<a href="{{ page.github }}" title="GitHub"><i class="fa-brands fa-github"></i></a>{% endif %}
+            {% if page.linkedin and page.linkedin != "" %}<a href="{{ page.linkedin }}" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>{% endif %}
+            {% if page.bluesky and page.bluesky != "" %}<a href="{{ page.bluesky }}" title="Bluesky"><i class="fa-brands fa-bluesky"></i></a>{% endif %}
+            {% if page.twitter and page.twitter != "" %}<a href="{{ page.twitter }}" title="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>{% endif %}
+          </div>
+        </div>
+
+        <figure class="profile">
+          <img src="{{ page.photo | relative_url }}" alt="{{ page.first_name }} {{ page.last_name }}"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="profile-fallback" style="display:none">{{ page.first_name | slice: 0 }}{{ page.last_name | slice: 0 }}</div>
+          {% if page.photo_caption %}<figcaption>{{ page.photo_caption }}</figcaption>{% endif %}
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ RECENT PROJECTS ============ -->
+    {% if site.data.projects.size > 0 %}
+    <section id="projects">
+      <h2 class="section-title">recent projects</h2>
+      <div class="projects-grid">
+        {% for p in site.data.projects %}
+        {% if p.featured %}
+        <article class="project-featured">
+          <div class="featured-text">
+            {% if p.tag %}<span class="featured-tag">{{ p.tag }}</span>{% endif %}
+            <h3>{% if p.links and p.links.size > 0 %}<a href="{{ p.links[0].url }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+            {% if p.authors %}<p class="featured-authors">{{ p.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endif %}
+            {% if p.description %}<p class="featured-desc">{{ p.description }}</p>{% endif %}
+            {% if p.links %}
+            <div class="featured-links">
+              {% for l in p.links %}<a class="btn-glass" href="{{ l.url }}" target="_blank" rel="noopener">{% if l.icon %}<i class="{% if l.icon == 'github' %}fa-brands{% else %}fa-solid{% endif %} fa-{{ l.icon }}"></i>{% endif %}{{ l.label }}</a>{% endfor %}
+            </div>
+            {% endif %}
+            {% if p.footnote %}<p class="featured-footnote">{{ p.footnote }}</p>{% endif %}
+          </div>
+          {% if p.gif %}
+          <div class="gif-wrap paused" title="Hover to play, click to pause">
+            <img class="gif-anim" src="{{ p.gif | relative_url }}" alt="Animation: {{ p.title }}">
+            <canvas class="gif-still"></canvas>
+          </div>
+          {% endif %}
+        </article>
+        {% else %}
+        <article class="project-card">
+          <div class="project-thumb thumb-{{ forloop.index0 | modulo: 4 | plus: 1 }}{% if p.illustration and p.stats %} has-stats{% endif %}">
+            {% if p.illustration and p.illustration != "" %}
+              <canvas class="illus" data-illus="{{ p.illustration }}"{% if p.illustration == "emd" %}{% if p.footnote %} data-note="{{ p.footnote | escape }}"{% endif %} data-frames="{{ '/assets/img/projects/emd-frames.jpg' | relative_url }}" data-videos='[{% for v in p.videos %}{"src":{{ v.src | relative_url | jsonify }},"labels":[{{ v.object | jsonify }},{{ v.scene | jsonify }},{{ v.action | jsonify }}]}{% unless forloop.last %},{% endunless %}{% endfor %}]'{% endif %} aria-label="Interactive illustration: {{ p.title }}" role="img"></canvas>
+              {% if p.illustration == "snapshot" %}
+              <div class="illus-modes" role="group" aria-label="Video condition">
+                <button type="button" data-mode="forward" class="on">forward</button><button type="button" data-mode="backward">backward</button><button type="button" data-mode="scrambled">scrambled</button><button type="button" data-mode="static">static</button>
+              </div>
+              {% elsif p.illustration == "emd" and p.stats %}
+              <div class="illus-stats">{% for st in p.stats %}<span>{{ st }}</span>{% endfor %}</div>
+              {% endif %}
+            {% elsif p.image and p.image != "" %}
+              <img src="{{ p.image | relative_url }}" alt="{{ p.title }}">
+            {% else %}
+              <i class="fa-solid fa-{{ p.icon | default: 'flask' }}"></i>
+            {% endif %}
+          </div>
+          <div class="project-body">
+            {% if p.tag %}<span class="project-tag">{{ p.tag }}</span>{% endif %}
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.description }}</p>
+            {% if p.links %}
+            <div class="project-links">
+              {% for l in p.links %}<a class="btn" href="{{ l.url }}" target="_blank" rel="noopener">{% if l.icon %}<i class="{% if l.icon == 'github' %}fa-brands{% else %}fa-solid{% endif %} fa-{{ l.icon }}"></i> {% endif %}{{ l.label }}</a>{% endfor %}
+            </div>
+            {% endif %}
+            {% if p.footnote and p.illustration != "emd" %}<p class="project-footnote">{{ p.footnote }}</p>{% endif %}
+          </div>
+        </article>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- ============ NEWS ============ -->
+    {% if site.data.news.size > 0 %}
+    <section id="news">
+      <h2 class="section-title">news</h2>
+      {% include news-table.html limit=8 %}
+      {% if site.data.news.size > 8 %}
+      <p class="show-more"><a href="{{ '/news/' | relative_url }}">show more news <i class="fa-solid fa-arrow-right"></i></a></p>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <!-- ============ PUBLICATIONS ============ -->
+    {% if site.data.publications.size > 0 %}
+    <section id="publications">
+      <h2 class="section-title">publications</h2>
+      {% if page.scholar and page.scholar != "" %}
+      <p class="section-note">See also my <a href="{{ page.scholar }}">Google Scholar</a> profile.</p>
+      {% endif %}
+
+      {% assign years = site.data.publications | group_by: "year" | sort: "name" | reverse %}
+      {% for y in years %}
+      <h3 class="year">{{ y.name }}</h3>
+      <ol class="pubs">
+        {% for pub in y.items %}
+        <li class="pub">
+          <div class="pub-side">
+            {% if pub.image and pub.image != "" %}
+            <a href="{{ pub.image | relative_url }}" target="_blank" rel="noopener"><img class="pub-thumb" src="{{ pub.image | relative_url }}" alt="Figure from: {{ pub.title }}" loading="lazy"></a>
+            {% endif %}
+            <div class="pub-badge">{{ pub.badge }}</div>
+          </div>
+          <div class="pub-body">
+            <div class="pub-title">{{ pub.title }}</div>
+            <div class="pub-authors">{{ pub.authors | markdownify | remove: '<p>' | remove: '</p>' }}</div>
+            <div class="pub-venue"><em>{{ pub.venue }}</em>, {{ pub.year }}{% if pub.note %} <span class="pub-note">{{ pub.note }}</span>{% endif %}</div>
+            {% if pub.links %}
+            <div class="pub-links">
+              {% for l in pub.links %}<a class="btn" href="{{ l.url }}">{{ l.label }}</a>{% endfor %}
+            </div>
+            {% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+  </main>
+
+{% include footer.html %}

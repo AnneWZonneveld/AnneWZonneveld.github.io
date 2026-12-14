@@ -1,0 +1,13 @@
+# macOS folder files and local Jekyll build output
+.DS_Store
+_site/
+.jekyll-cache/
+.sass-cache/
+
+# EMD stimulus videos: their terms of use forbid putting them on a public site
+assets/img/projects/1013_*.mp4
+assets/img/projects/1015_*.mp4
+assets/img/projects/1044_*.mp4
+
+# Local notes that are not ready to go public
+_private/

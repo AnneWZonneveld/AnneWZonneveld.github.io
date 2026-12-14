@@ -1,0 +1,66 @@
+
+  <footer>
+    <div class="container">© <span id="year"></span> {{ me.first_name }} {{ me.last_name }}.</div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    var btn = document.getElementById("theme-toggle");
+    function setIcon() {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      btn.innerHTML = dark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+    }
+    setIcon();
+    btn.addEventListener("click", function () {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (dark) document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", "dark");
+      localStorage.setItem("theme", dark ? "light" : "dark");
+      setIcon();
+    });
+
+    // Featured project cards: the GIF shows a still frame until the mouse is
+    // over the card (on touch screens: until the card is fully in view).
+    // Clicking the GIF pauses / restarts it.
+    document.querySelectorAll(".project-featured").forEach(function (card) {
+      var wrap = card.querySelector(".gif-wrap");
+      if (!wrap) return;
+      var img = wrap.querySelector(".gif-anim");
+      var still = wrap.querySelector(".gif-still");
+      var SRC = img.getAttribute("src");
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var touch = window.matchMedia("(hover: none)").matches;
+      var playing = true, want = false;
+
+      function freeze() {
+        if (!img.complete || !img.naturalWidth) return;
+        still.width = img.naturalWidth; still.height = img.naturalHeight;
+        still.getContext("2d").drawImage(img, 0, 0);
+        still.style.display = "block"; img.style.visibility = "hidden";
+        playing = false; wrap.classList.add("paused");
+      }
+      function play() {
+        img.src = SRC + "?t=" + Date.now();   // restart from the first frame
+        img.style.visibility = "visible"; still.style.display = "none";
+        playing = true; wrap.classList.remove("paused");
+      }
+      function apply() { if (want && !playing) play(); else if (!want && playing) freeze(); }
+
+      img.addEventListener("load", function () { if (!want && playing) freeze(); });
+      if (img.complete) freeze();
+
+      if (!reduceMotion) {
+        if (touch) {
+          new IntersectionObserver(function (e) { want = e[0].intersectionRatio >= 0.9; apply(); },
+            { threshold: [0, 0.9, 1] }).observe(wrap);
+        } else {
+          card.addEventListener("mouseenter", function () { want = true; apply(); });
+          card.addEventListener("mouseleave", function () { want = false; apply(); });
+        }
+      }
+      wrap.addEventListener("click", function () { want = !playing; apply(); });
+    });
+  </script>
+  <script src="{{ "/assets/js/illustrations.js" | relative_url }}"></script>
+</body>
+</html>

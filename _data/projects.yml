@@ -1,0 +1,115 @@
+# ============================================================
+#  RECENT PROJECTS: shown as cards, in this order.
+#
+#  Normal card:
+#    image: optional. Put a 16:9 picture in assets/img/projects/
+#           and write its path; without one, the icon is shown.
+#    icon:  any Font Awesome icon name, see https://fontawesome.com/icons
+#
+#  Featured card (wide, blue, with an animation):
+#    featured: true
+#    gif:      path to an animated GIF. It stays still until the mouse is
+#              over the card (on phones: until the card is on screen);
+#              clicking it pauses / restarts it.
+#    authors:  Markdown; put your own name in **double asterisks**.
+#              Write \* for an "equal contribution" asterisk.
+#    footnote: optional small line under the authors (featured card)
+#              or under the buttons (normal card; on the emd illustration
+#              it is drawn small under the labels, with a * after "EMD").
+#
+#  illustration: optional, for a normal card: a built-in interactive
+#           drawing instead of the image/icon. Options: snapshot, emd.
+#           stats: optional chips shown on the emd illustration.
+#
+#  links: as many buttons as you like. "icon" on a link is optional,
+#         e.g. globe, file-pdf, github, quote-right, database, code.
+# ============================================================
+
+- title: The Human Brain as a Dynamic Mixture of Expert Models in Video Understanding
+  featured: true
+  tag: ICLR 2026
+  authors: Christina Sartzetaki\*, **Anne W. Zonneveld**\*, Pablo Oyarzo, Alessandro T. Gifford, Radoslaw M. Cichy, Pascal Mettes, Iris I. A. Groen
+  description: We benchmark 100+ image and video models against human EEG responses to short videos, using cross-temporal RSA. No single model explains the brain; instead it behaves like a dynamic mixture of experts, including a late video-specific, temporally integrative action stage in posterior responses. Selected for a talk at NVP 2025 and NEAT 2026.
+  gif: assets/img/projects/brain-mixture-of-experts.gif
+  links:
+    - label: Project page
+      icon: globe
+      url: https://sergeantchris.github.io/brain_dynamic_mixture/
+    - label: Paper
+      icon: file-pdf
+      url: https://openreview.net/pdf?id=bSsNSfyj8m
+    - label: CT-RSA and models
+      icon: github
+      url: https://github.com/cvai-roig-lab/Net2Brain
+    - label: Cite
+      icon: quote-right
+      url: https://sergeantchris.github.io/brain_dynamic_mixture/#bibtex
+
+- title: "Beyond snapshot vision: decoding dynamic videos from temporally evolving neural activity"
+  tag: CCN 2026
+  description: An EEG study comparing dynamic videos (forward, backward, scrambled) with matched static frames, using time-resolved, cross-format and temporal-generalization decoding.
+  illustration: snapshot
+  image: ""
+  icon: film
+  links:
+    - label: paper
+      icon: file-lines
+      url: https://openreview.net/forum?id=njGrPMAocE
+    - label: pdf
+      icon: file-pdf
+      url: https://openreview.net/pdf?id=njGrPMAocE
+
+- title: A large dataset of human EEG responses to short naturalistic videos for studying dynamic audio-visual event processing
+  tag: Scientific Data 2026
+  description: "We present the EEG Moments Dataset (EMD): 128-channel EEG and eye-tracking from 6 participants watching 1,102 short naturalistic videos, with rich annotations."
+  illustration: emd
+  footnote: "* illustrative examples"
+  # Videos, played in turn (square clips of about 3 s work best), with an
+  # object, scene and action label each (shown in blue, orange and green).
+  # These are free stock clips from Pexels (free to use on websites, see
+  # https://www.pexels.com/license/), trimmed to 3 s squares. They resemble the
+  # EMD stimuli; the real EMD videos may NOT be put on a public site (their
+  # Moments in Time terms of use forbid it).
+  #   dog:  https://www.pexels.com/video/dog-performing-a-hand-shake-trick-2796081/ (cottonbro studio)
+  #   fish: https://www.pexels.com/video/underwater-view-of-marine-life-1151290/
+  #   golf: https://www.pexels.com/video/man-playing-golf-8065880/ (Be The Observer)
+  videos:
+    - src: assets/img/projects/dog-garden.mp4
+      object: dog
+      scene: garden
+      action: petting
+    - src: assets/img/projects/fish-underwater.mp4
+      object: fish
+      scene: underwater
+      action: diving
+    - src: assets/img/projects/golf-swing.mp4
+      object: golf club
+      scene: golf course
+      action: golfing
+  stats: ["1,102 videos", "6 participants", "128 electrodes", "rich metadata"]
+  image: ""
+  icon: database
+  links:
+    - label: paper
+      icon: file-lines
+      url: https://doi.org/10.1038/s41597-026-08751-6
+    - label: data
+      icon: database
+      url: https://openneuro.org/datasets/ds008257
+    - label: code
+      icon: github
+      url: https://github.com/gifale95/EMD
+    - label: tutorial
+      icon: laptop-code
+      url: https://github.com/gifale95/EMD/tree/main/tutorial
+
+# Hidden for now: remove the "# " in front of these lines to show this card again.
+# - title: "Straightening of Natural Visual Sequences in Video DNNs: the Role of Locality and Temporal Coherence"
+#   tag: CCN 2025
+#   description: Do video DNNs show temporal straightening of natural video sequences, a phenomenon known from human vision? We test the role of locality and temporal coherence.
+#   image: ""
+#   icon: wave-square
+#   links:
+#     - label: pdf
+#       icon: file-pdf
+#       url: https://2025.ccneuro.org/abstract_pdf/Zonneveld_2025_Straightening_Natural_Visual_Sequences_Video_DNNs.pdf

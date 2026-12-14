@@ -1,0 +1,104 @@
+# ============================================================
+#  PUBLICATIONS: grouped by year automatically, newest year first.
+#  Within a year they appear in the order written here
+#  (most recent first, matching Google Scholar's date order).
+#  authors: put your own name in **double asterisks** to highlight it.
+#  image:   optional thumbnail, e.g. assets/img/publications/my-paper.jpg
+#           (shown above the venue badge; click to enlarge)
+#  note:    optional small label, e.g. "abstract", "oral", "spotlight".
+#  links:   as many buttons as you like (pdf, doi, arXiv, code, ...).
+# ============================================================
+
+- title: A large dataset of human EEG responses to short naturalistic videos for studying dynamic audio-visual event processing
+  authors: A. T. Gifford, P. Oyarzo, **A. W. Zonneveld**, C. Sartzetaki, I. I. A. Groen, R. M. Cichy
+  venue: Scientific Data 13, 1739
+  year: 2026
+  badge: Sci. Data
+  image: assets/img/publications/eeg-video-dataset.jpg
+  links:
+    - label: paper
+      url: https://doi.org/10.1038/s41597-026-08751-6
+    - label: data
+      url: https://openneuro.org/datasets/ds008257
+    - label: code
+      url: https://github.com/gifale95/EMD
+    - label: tutorial
+      url: https://github.com/gifale95/EMD/tree/main/tutorial
+
+- title: Sparse spatial scaffolding for visual working memory
+  authors: B. Liu, Z. S. Alexopoulou, S. Kong, **A. Zonneveld**, F. van Ede
+  venue: The Journal of Neuroscience 46(17), e0318252026
+  year: 2026
+  badge: J. Neurosci.
+  image: assets/img/publications/sparse-spatial-scaffolding.jpg
+  links:
+    - label: paper
+      url: https://doi.org/10.1523/JNEUROSCI.0318-25.2026
+
+- title: The Human Brain as a Dynamic Mixture of Expert Models in Video Understanding
+  authors: C. Sartzetaki\*, **A. W. Zonneveld**\*, P. Oyarzo, A. T. Gifford, R. M. Cichy, P. Mettes, I. I. A. Groen
+  venue: International Conference on Learning Representations (ICLR), pp. 20129–20150
+  year: 2026
+  badge: ICLR
+  image: assets/img/publications/brain-mixture-of-experts.jpg
+  links:
+    - label: paper
+      url: https://openreview.net/forum?id=bSsNSfyj8m
+    - label: pdf
+      url: https://openreview.net/pdf?id=bSsNSfyj8m
+    - label: project page
+      url: https://sergeantchris.github.io/brain_dynamic_mixture/
+
+- title: "Beyond snapshot vision: decoding dynamic videos from temporally evolving neural activity"
+  authors: "**A. W. Zonneveld**, L. van der Eijk, P. Mettes, I. Groen"
+  venue: Conference on Cognitive Computational Neuroscience (CCN)
+  year: 2026
+  badge: CCN
+  note: abstract
+  image: assets/img/publications/beyond-snapshot-vision.jpg
+  links:
+    - label: paper
+      url: https://openreview.net/forum?id=njGrPMAocE
+    - label: pdf
+      url: https://openreview.net/pdf?id=njGrPMAocE
+
+- title: "Straightening of Natural Visual Sequences in Video DNNs: the Role of Locality and Temporal Coherence"
+  authors: "**A. W. Zonneveld**, P. Mettes, I. I. A. Groen"
+  venue: Conference on Cognitive Computational Neuroscience (CCN)
+  year: 2025
+  badge: CCN
+  note: abstract
+  image: assets/img/publications/straightening-video-dnns.jpg
+  links:
+    - label: pdf
+      url: https://2025.ccneuro.org/abstract_pdf/Zonneveld_2025_Straightening_Natural_Visual_Sequences_Video_DNNs.pdf
+
+- title: "Competition shapes spatial coding strategy for selective attention inside visual working memory: insights from gaze and neural measurements"
+  authors: B. Liu, Z. S. Alexopoulou, **A. Zonneveld**, F. van Ede
+  venue: Journal of Vision 24(10), 512
+  year: 2024
+  badge: JoV
+  note: abstract
+  links:
+    - label: paper
+      url: https://jov.arvojournals.org/view/journals/jovi/24/10/article-p512.xml
+
+- title: Video-and-Language (VidL) models and their cognitive relevance
+  authors: "**A. Zonneveld**, A. Gatt, I. Calixto"
+  venue: IEEE/CVF International Conference on Computer Vision Workshops (ICCVW), pp. 325–338
+  year: 2023
+  badge: ICCV
+  image: assets/img/publications/vidl-cognitive-relevance.jpg
+  links:
+    - label: paper
+      url: https://openaccess.thecvf.com/content/ICCV2023W/MMFM/html/Zonneveld_Video-and-Language_VidL_models_and_their_cognitive_relevance_ICCVW_2023_paper.html
+
+- title: "Action signatures of selective attention inside visual working memory: from eye and head to hand movement biases"
+  authors: F. van Ede, **A. Zonneveld**
+  venue: Journal of Vision 22(14), 3532
+  year: 2022
+  badge: JoV
+  note: abstract
+  links:
+    - label: paper
+      url: https://jov.arvojournals.org/view/journals/jovi/22/14/article-p3532.xml

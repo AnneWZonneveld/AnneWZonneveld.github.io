@@ -1,0 +1,50 @@
+# ============================================================
+#  BACKGROUND: shown as a short CV on the page.
+#  Each group has a heading and a list of items, newest first.
+#  "text" and "details" may use Markdown. "details" is optional.
+# ============================================================
+
+- heading: Research experience
+  items:
+    - period: 2024 – present
+      text: "**PhD candidate**, [Human-Aligned Video AI (HAVA) Lab](https://gowreesh-mago.github.io/hava_website/), University of Amsterdam"
+      details: Researching temporal representations of dynamic visual input in the brain and deep neural networks. Supervisors Dr. Iris Groen and Dr. Pascal Mettes.
+    - period: 2023 – 2024
+      text: "**Research intern**, Neural Dynamics of Visual Cognition Lab, Freie Universität Berlin"
+      details: Semantic category information during natural video perception, with EEG, fMRI and eye tracking. Supervisors Dr. Radoslaw Cichy and Dr. Pablo Oyarzo.
+    - period: 2022
+      text: "**Research intern**, CognitiveAI&VisionAmsterdam Lab, University of Amsterdam"
+      details: Predicting backward-masking efficacy with deep neural networks. Supervisors Dr. H. Steven Scholte and Dr. Lynn Sörensen.
+    - period: 2020 – 2023
+      text: "**Research assistant**, Cognitive Psychology, Vrije Universiteit Amsterdam"
+      details: Behavioural and eye-tracking research.
+    - period: 2020
+      text: "**Research intern**, Conscious Brain Lab, University of Amsterdam"
+      details: Cortical state, arousal and pupil size during voluntary actions, with EEG and eye tracking. Supervisors Dr. Simon van Gaal and Dr. Stijn Nuiten.
+
+- heading: Education
+  items:
+    - period: 2021 – 2024
+      text: "**MSc Brain and Cognitive Sciences**, University of Amsterdam"
+      details: Cognitive Neuroscience track, with the De Groot Cognitive AI certificate.
+    - period: 2017 – 2021
+      text: "**BSc Psychobiology**, University of Amsterdam"
+      details: Minors in programming and psychological methods.
+
+- heading: Teaching and supervision
+  items:
+    - period: 2024 – 2026
+      text: "**Teaching assistant**, Introduction to Cognitive Computational Neuroscience (MSc Brain and Cognitive Sciences, University of Amsterdam)"
+    - period: 2024 – present
+      text: "**Supervisor** of 3 BSc and MSc students on EEG data collection, analysis and thesis writing"
+
+- heading: Talks, awards and service
+  items:
+    - period: 2025
+      text: "**Selected talk**, Dutch Society for Brain and Cognition (NVP), Egmond aan Zee"
+    - period: 2025
+      text: "**Co-organizer**, Data Science Centre Away Day, University of Amsterdam"
+    - period: 2022
+      text: "**Mind and Brain Award**, Institute of Interdisciplinary Studies, University of Amsterdam"
+    - period: 2022
+      text: "**Head of registration**, ASSC 2022 conference, Amsterdam"

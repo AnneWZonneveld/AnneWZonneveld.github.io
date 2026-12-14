@@ -1,0 +1,15 @@
+{% comment %}
+  News list, sorted newest first. Optional parameter: limit (e.g. limit=8).
+  Dates in _data/news.yml are "YYYY-MM" (or "YYYY-MM-DD"); shown as "Nov 2026".
+{% endcomment %}
+{% assign news_sorted = site.data.news | sort: "date" | reverse %}
+{% if include.limit %}{% assign news_limit = include.limit %}{% else %}{% assign news_limit = news_sorted.size %}{% endif %}
+<table class="news-table">
+  {% for n in news_sorted limit: news_limit %}
+  {% assign d = n.date | append: "" %}
+  <tr>
+    <th>{% if d.size == 4 %}{{ d }}{% elsif d.size == 7 %}{{ d | append: "-01" | date: "%b %Y" }}{% else %}{{ d | date: "%b %Y" }}{% endif %}</th>
+    <td>{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}</td>
+  </tr>
+  {% endfor %}
+</table>

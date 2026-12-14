@@ -1,0 +1,6 @@
+# Site settings for Jekyll (GitHub Pages builds the site from these files).
+title: Anne Zonneveld
+description: Anne Zonneveld, PhD researcher in cognitive computational neuroscience at the University of Amsterdam.
+markdown: kramdown
+exclude:
+  - README.md

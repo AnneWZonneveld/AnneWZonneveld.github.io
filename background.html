@@ -1,0 +1,25 @@
+---
+layout: page
+title: background
+permalink: /background/
+---
+<!-- The content of this page comes from _data/background.yml -->
+{% if site.data.background.size > 0 %}
+    <section id="background">
+      <h1 class="section-title page-heading">background</h1>
+      {% for g in site.data.background %}
+      <h3 class="year">{{ g.heading }}</h3>
+      <table class="cv-table">
+        {% for it in g.items %}
+        <tr>
+          <th>{{ it.period }}</th>
+          <td>
+            {{ it.text | markdownify | remove: '<p>' | remove: '</p>' }}
+            {% if it.details %}<div class="cv-details">{{ it.details | markdownify | remove: '<p>' | remove: '</p>' }}</div>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+      {% endfor %}
+    </section>
+    {% endif %}
